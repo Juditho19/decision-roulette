@@ -1,7 +1,10 @@
 import type { Activity } from '../types';
 
 /**
- * The curated deck: 5 cards for each energy and time pairing (45 in total).
+ * The curated deck: 5 cards for each energy and time pairing, plus 3 free extras
+ * at the end (48 in total). The intro marquee shows every fourth card, so adding
+ * or moving cards can change it.
+ *
  * When editing, keep at least 3 cards per mode in each pairing, so there are
  * always enough for a deal and a reroll when no budget is set. A low budget
  * can match one card or none, and the app handles both.
@@ -474,6 +477,38 @@ export const ACTIVITIES: readonly Activity[] = [
     icon: '🏙️',
     energy: 'high',
     time: 'half-day-plus',
+    modes: ['solo', 'duo', 'group'],
+    budget: 'free',
+  },
+
+  // Free extras, 1 to 3 hours: one for each energy level
+  {
+    id: 'free-museum-day',
+    title: 'Free Museum Day',
+    description: 'Find a museum or gallery with free entry and pick a favorite.',
+    icon: '🏛️',
+    energy: 'low',
+    time: '1-3h',
+    modes: ['solo', 'duo', 'group'],
+    budget: 'free',
+  },
+  {
+    id: 'geocaching',
+    title: 'Geocaching',
+    description: 'Use a free app to hunt for hidden caches near you.',
+    icon: '🧭',
+    energy: 'medium',
+    time: '1-3h',
+    modes: ['solo', 'duo', 'group'],
+    budget: 'free',
+  },
+  {
+    id: 'park-workout',
+    title: 'Park Workout',
+    description: 'Join a free community class or follow a video on the grass.',
+    icon: '🏋️',
+    energy: 'high',
+    time: '1-3h',
     modes: ['solo', 'duo', 'group'],
     budget: 'free',
   },

@@ -1,1 +1,101 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700..800&family=Figtree:wght@400..600&display=swap');
 @import 'tailwindcss';
+
+@theme {
+  --color-espresso: #1c1917;
+  --color-surface: #292524;
+  --color-line: #3c3532;
+  --color-cream: #f5f0e6;
+  --color-muted: #a89f91;
+  --color-terracotta: #d96b43;
+  --color-terracotta-light: #e27d58;
+
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+  --animate-marquee: marquee 55s linear infinite;
+  --animate-nudge: nudge 2.4s ease-in-out infinite;
+
+  /* The row holds two identical copies, so half its width is one full loop. */
+  @keyframes marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  @keyframes nudge {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+@utility mask-fade-x {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 14%,
+    black 86%,
+    transparent
+  );
+}
+
+@layer base {
+  html {
+    background-color: var(--color-espresso);
+    color: var(--color-cream);
+    color-scheme: dark;
+  }
+}
+
+/*
+ * Screen changes: the deck slides up over the intro, and back down again.
+ * App.tsx sets data-view on <html> to the screen being opened.
+ */
+::view-transition {
+  background-color: var(--color-espresso);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  /* Written out in full: the minifier drops a shorthand that has no name. */
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+}
+
+[data-view='deck']::view-transition-old(root) {
+  animation-name: recede;
+}
+
+[data-view='deck']::view-transition-new(root) {
+  animation-name: slide-up;
+}
+
+/* Playing in reverse also reverses the easing, so this curve is mirrored. */
+[data-view='intro']::view-transition-old(root) {
+  z-index: 1;
+  animation-name: slide-up;
+  animation-direction: reverse;
+  animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+}
+
+[data-view='intro']::view-transition-new(root) {
+  animation-name: recede;
+  animation-direction: reverse;
+  animation-timing-function: cubic-bezier(0.64, 0, 0.78, 0);
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes recede {
+  to {
+    transform: translateY(-15%);
+    opacity: 0.3;
+  }
+}

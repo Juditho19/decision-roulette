@@ -86,29 +86,40 @@ export const CardDeck = ({
   }, [shuffling, passingCards, onShuffleEnd]);
 
   return (
-    <div
-      ref={frameRef}
-      className="mx-auto h-80 w-full max-w-72 overflow-hidden rounded-2xl contain-strict"
-    >
+    <div className="relative mx-auto h-80 w-full max-w-72">
+      {/* Two still cards behind the top one, so it reads as a deck. */}
       <div
-        ref={stripRef}
-        className={`h-full ${shuffling ? 'will-change-transform' : ''}`}
+        aria-hidden="true"
+        className="absolute inset-0 rotate-3 rounded-3xl border border-line/60 bg-surface/30"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -rotate-2 rounded-3xl border border-line/80 bg-surface/50"
+      />
+      <div
+        ref={frameRef}
+        className="relative h-full overflow-hidden rounded-3xl bg-espresso shadow-[0_10px_28px_-6px_rgb(0_0_0/0.65)] contain-strict"
       >
-        <div className="h-full">
-          <ActivityCard
-            activity={winner}
-            faceUp={status === 'revealed' || status === 'accepted'}
-          />
-        </div>
-        {shuffling && !prefersReducedMotion() && (
-          <div aria-hidden="true" className="h-full">
-            {[...passingCards, previousCard].map((card, index) => (
-              <div key={index} className="h-full pt-2">
-                <ShuffleCard activity={card} />
-              </div>
-            ))}
+        <div
+          ref={stripRef}
+          className={`h-full ${shuffling ? 'will-change-transform' : ''}`}
+        >
+          <div className="h-full">
+            <ActivityCard
+              activity={winner}
+              faceUp={status === 'revealed' || status === 'accepted'}
+            />
           </div>
-        )}
+          {shuffling && !prefersReducedMotion() && (
+            <div aria-hidden="true" className="h-full">
+              {[...passingCards, previousCard].map((card, index) => (
+                <div key={index} className="h-full pt-2">
+                  <ShuffleCard activity={card} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

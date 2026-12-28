@@ -8,24 +8,24 @@ const formatDate = (time: number): string =>
 
 export const HistoryList = ({ entries }: { entries: HistoryEntry[] }) => (
   <section aria-labelledby="history-title">
-    <h2 id="history-title" className="font-serif text-lg text-amber-300">
+    <h2 id="history-title" className="text-sm font-medium text-muted">
       Recent picks
     </h2>
     {entries.length === 0 ? (
-      <p className="mt-2 text-sm text-amber-100/70">
+      <p className="mt-1 text-sm text-muted">
         Cards you accept will appear here.
       </p>
     ) : (
-      <ol className="mt-2 divide-y divide-amber-100/10">
+      <ol className="mt-1">
         {entries.map((entry) => (
           <li
             key={entry.id}
-            className="flex justify-between gap-4 py-2 text-sm text-amber-50"
+            className="flex justify-between gap-4 py-1 text-sm text-cream/75"
           >
             <span>{entry.activityTitle}</span>
             <time
               dateTime={new Date(entry.acceptedAt).toISOString()}
-              className="shrink-0 text-amber-100/70"
+              className="shrink-0 text-muted"
             >
               {formatDate(entry.acceptedAt)}
             </time>

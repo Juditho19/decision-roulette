@@ -2,27 +2,30 @@ import type { Activity } from '../types';
 import { ENERGY_LABELS, MODE_LABELS, TIME_LABELS } from './FilterBar';
 
 const CardBack = () => (
-  <div className="flex h-full items-center justify-center rounded-2xl border-4 border-amber-400 bg-red-950 p-2">
-    <div className="flex h-full w-full items-center justify-center rounded-lg border border-amber-400/50 bg-[repeating-linear-gradient(45deg,transparent_0_10px,rgb(251_191_36/0.12)_10px_11px),repeating-linear-gradient(-45deg,transparent_0_10px,rgb(251_191_36/0.12)_10px_11px)]">
-      <span className="flex size-20 items-center justify-center rounded-full border-2 border-amber-400 bg-red-950 text-4xl text-amber-400">
-        ♠
+  <div className="flex h-full rounded-3xl border border-line bg-surface p-3">
+    <div className="flex flex-1 items-center justify-center rounded-2xl border border-line bg-[radial-gradient(var(--color-line)_1.5px,transparent_1.5px)] bg-size-[18px_18px] bg-center">
+      <span className="flex size-24 items-center justify-center rounded-full bg-surface font-display text-7xl font-extrabold text-terracotta">
+        ?
       </span>
     </div>
   </div>
 );
 
 const CardFront = ({ activity }: { activity: Activity }) => (
-  <div className="flex h-full flex-col items-center justify-center gap-3 rounded-2xl border-4 border-amber-400 bg-amber-50 p-4 text-center text-zinc-900">
-    <span aria-hidden="true" className="text-6xl leading-none">
+  <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-line bg-surface px-6 py-5 text-center">
+    <span
+      aria-hidden="true"
+      className="flex size-20 shrink-0 items-center justify-center rounded-full bg-espresso text-4xl leading-none"
+    >
       {activity.icon}
     </span>
-    <h2 className="font-serif text-2xl leading-tight font-bold">
+    <h2 className="mt-4 font-display text-2xl leading-tight font-bold text-balance text-cream">
       {activity.title}
     </h2>
-    <p className="text-base leading-snug text-zinc-700">
+    <p className="mt-2 text-base leading-snug text-pretty text-cream/80">
       {activity.description}
     </p>
-    <p className="text-sm font-medium text-red-800">
+    <p className="mt-4 text-sm leading-normal text-muted">
       {ENERGY_LABELS[activity.energy]} energy · {TIME_LABELS[activity.time]}
       <br />
       {activity.modes.map((mode) => MODE_LABELS[mode]).join(', ')}

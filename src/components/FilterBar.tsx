@@ -33,9 +33,9 @@ const FilterGroup = <T extends string>({
   locked,
   onChange,
 }: FilterGroupProps<T>) => (
-  <div role="group" aria-label={name} className="flex items-center gap-3">
-    <span className="w-12 shrink-0 text-sm text-amber-100/70">{name}</span>
-    <div className="grid flex-1 grid-cols-3 gap-1.5">
+  <div role="group" aria-label={name} className="flex items-center gap-2">
+    <span className="w-12 shrink-0 text-sm text-muted">{name}</span>
+    <div className="grid flex-1 grid-cols-3 gap-1 sm:gap-1.5">
       {(Object.keys(labels) as T[]).map((option) => {
         const selected = option === value;
         return (
@@ -45,10 +45,10 @@ const FilterGroup = <T extends string>({
             aria-pressed={selected}
             disabled={locked}
             onClick={() => onChange(selected ? 'any' : option)}
-            className={`min-h-11 touch-manipulation rounded-lg border px-0.5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed ${
+            className={`min-h-10 touch-manipulation rounded-full border text-sm whitespace-nowrap font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream disabled:cursor-not-allowed ${
               selected
-                ? 'border-amber-400 bg-amber-400 text-zinc-950 disabled:opacity-70'
-                : 'border-amber-100/20 bg-black/30 text-amber-50 enabled:hover:border-amber-400/70 disabled:opacity-40'
+                ? 'border-terracotta bg-terracotta font-semibold text-espresso disabled:opacity-70'
+                : 'border-line bg-espresso text-cream enabled:hover:border-muted disabled:opacity-40'
             }`}
           >
             {labels[option]}
@@ -72,7 +72,10 @@ export const FilterBar = ({
   locked,
   onChange,
 }: FilterBarProps) => (
-  <section aria-label="Filters" className="space-y-2">
+  <section
+    aria-label="Filters"
+    className="space-y-2 rounded-2xl border border-line bg-surface p-3"
+  >
     <FilterGroup
       name="Energy"
       labels={ENERGY_LABELS}
@@ -94,7 +97,7 @@ export const FilterBar = ({
       locked={locked}
       onChange={(mode) => onChange({ ...filters, mode })}
     />
-    <p aria-live="polite" className="text-right text-sm text-amber-100/70">
+    <p aria-live="polite" className="text-right text-xs text-muted">
       {locked
         ? 'Filters are locked until the next round'
         : `${matchCount} ${matchCount === 1 ? 'card matches' : 'cards match'}`}

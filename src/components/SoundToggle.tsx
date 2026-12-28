@@ -9,8 +9,8 @@ export const SoundToggle = ({ muted, onToggle }: SoundToggleProps) => (
     aria-label="Sound"
     aria-pressed={!muted}
     onClick={onToggle}
-    className="min-h-11 touch-manipulation rounded-lg border border-amber-100/20 bg-black/30 px-3 text-sm text-amber-50 hover:border-amber-400/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+    className="-mr-3 min-h-11 touch-manipulation rounded-full px-3 text-sm text-muted transition-colors hover:text-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream"
   >
-    <span aria-hidden="true">{muted ? '🔇 Off' : '🔊 On'}</span>
+    <span aria-hidden="true">{muted ? 'Sound off' : 'Sound on'}</span>
   </button>
 );

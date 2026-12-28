@@ -1,6 +1,7 @@
 export type Energy = 'low' | 'medium' | 'high';
 export type TimeNeeded = 'under-1h' | '1-3h' | 'half-day-plus';
 export type Mode = 'solo' | 'duo' | 'group';
+export type Budget = 'free' | 'cheap' | 'treat';
 
 export interface Activity {
   id: string;
@@ -11,12 +12,16 @@ export interface Activity {
   energy: Energy;
   time: TimeNeeded;
   modes: readonly Mode[];
+  /** Typical cost per person. */
+  budget: Budget;
 }
 
 export interface Filters {
   energy: Energy | 'any';
   time: TimeNeeded | 'any';
   mode: Mode | 'any';
+  /** The most to spend: 'cheap' also includes free activities. */
+  budget: Budget | 'any';
 }
 
 export type RoundStatus = 'idle' | 'shuffling' | 'revealed' | 'accepted';

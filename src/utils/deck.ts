@@ -1,4 +1,4 @@
-import type { Activity, Filters } from '../types';
+import type { Activity, Budget, Filters } from '../types';
 
 /** Returns a number from 0 (inclusive) to 1 (exclusive), like Math.random. */
 export type RandomFn = () => number;
@@ -7,12 +7,20 @@ export const DEFAULT_FILTERS: Filters = {
   energy: 'any',
   time: 'any',
   mode: 'any',
+  budget: 'any',
 };
+
+const BUDGET_RANK: Record<Budget, number> = { free: 0, cheap: 1, treat: 2 };
+
+/** Budget is a ceiling, so cheaper activities always fit too. */
+const fitsBudget = (cost: Budget, limit: Filters['budget']): boolean =>
+  limit === 'any' || BUDGET_RANK[cost] <= BUDGET_RANK[limit];
 
 export const matchesFilters = (activity: Activity, filters: Filters): boolean =>
   (filters.energy === 'any' || activity.energy === filters.energy) &&
   (filters.time === 'any' || activity.time === filters.time) &&
-  (filters.mode === 'any' || activity.modes.includes(filters.mode));
+  (filters.mode === 'any' || activity.modes.includes(filters.mode)) &&
+  fitsBudget(activity.budget, filters.budget);
 
 export const filterActivities = (
   deck: readonly Activity[],

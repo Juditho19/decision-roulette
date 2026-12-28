@@ -2,8 +2,12 @@ import type { Activity } from '../types';
 
 /**
  * The curated deck: 5 cards for each energy and time pairing (45 in total).
- * When editing, keep at least 3 cards per mode in each pairing, so every
- * filter combination has enough cards for a deal and a reroll.
+ * When editing, keep at least 3 cards per mode in each pairing, so there are
+ * always enough for a deal and a reroll when no budget is set. A low budget
+ * can match one card or none, and the app handles both.
+ *
+ * Budgets are typical costs per person: 'free' costs nothing, 'cheap' is about
+ * the price of a casual meal or less, and 'treat' is anything above that.
  */
 export const ACTIVITIES: readonly Activity[] = [
   // Low energy, under 1 hour
@@ -15,6 +19,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'under-1h',
     modes: ['solo', 'duo'],
+    budget: 'free',
   },
   {
     id: 'bakery-gamble',
@@ -24,6 +29,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'under-1h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'sunset-stroll',
@@ -33,6 +39,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'under-1h',
     modes: ['solo', 'duo'],
+    budget: 'free',
   },
   {
     id: 'cafe-card-game',
@@ -42,6 +49,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'under-1h',
     modes: ['duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'blind-book-pick',
@@ -51,6 +59,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'under-1h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
 
   // Low energy, 1 to 3 hours
@@ -62,6 +71,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: '1-3h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'one-room-museum',
@@ -71,6 +81,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: '1-3h',
     modes: ['solo', 'duo'],
+    budget: 'cheap',
   },
   {
     id: 'cafe-sketching',
@@ -80,6 +91,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: '1-3h',
     modes: ['solo', 'duo'],
+    budget: 'cheap',
   },
   {
     id: 'board-game-cafe',
@@ -89,6 +101,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: '1-3h',
     modes: ['duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'trivia-night',
@@ -98,6 +111,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: '1-3h',
     modes: ['group'],
+    budget: 'cheap',
   },
 
   // Low energy, half a day or more
@@ -109,6 +123,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'spa-day',
@@ -118,6 +133,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'half-day-plus',
     modes: ['solo', 'duo'],
+    budget: 'treat',
   },
   {
     id: 'long-picnic',
@@ -127,6 +143,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'half-day-plus',
     modes: ['duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'reading-retreat',
@@ -136,6 +153,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'half-day-plus',
     modes: ['solo'],
+    budget: 'free',
   },
   {
     id: 'small-town-wander',
@@ -145,6 +163,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'low',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
 
   // Medium energy, under 1 hour
@@ -156,6 +175,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'under-1h',
     modes: ['solo', 'duo'],
+    budget: 'free',
   },
   {
     id: 'photo-scavenger-hunt',
@@ -165,6 +185,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'under-1h',
     modes: ['duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'market-dash',
@@ -174,6 +195,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'under-1h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'street-art-spotting',
@@ -183,6 +205,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'under-1h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'frisbee-in-the-park',
@@ -192,6 +215,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'under-1h',
     modes: ['duo', 'group'],
+    budget: 'free',
   },
 
   // Medium energy, 1 to 3 hours
@@ -203,6 +227,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: '1-3h',
     modes: ['duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'mini-golf',
@@ -212,6 +237,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: '1-3h',
     modes: ['duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'mystery-ingredient',
@@ -221,6 +247,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: '1-3h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'botanical-garden',
@@ -230,6 +257,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: '1-3h',
     modes: ['solo', 'duo'],
+    budget: 'cheap',
   },
   {
     id: 'pottery-class',
@@ -239,6 +267,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: '1-3h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'treat',
   },
 
   // Medium energy, half a day or more
@@ -250,6 +279,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'food-crawl',
@@ -259,6 +289,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'half-day-plus',
     modes: ['duo', 'group'],
+    budget: 'treat',
   },
   {
     id: 'volunteer-day',
@@ -268,6 +299,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'thrift-tour',
@@ -277,6 +309,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'half-day-plus',
     modes: ['solo', 'duo'],
+    budget: 'cheap',
   },
   {
     id: 'coin-flip-adventure',
@@ -286,6 +319,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'medium',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
 
   // High energy, under 1 hour
@@ -297,6 +331,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'under-1h',
     modes: ['solo', 'duo'],
+    budget: 'free',
   },
   {
     id: 'pickup-basketball',
@@ -306,6 +341,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'under-1h',
     modes: ['duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'outdoor-gym-circuit',
@@ -315,6 +351,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'under-1h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'playlist-run',
@@ -324,6 +361,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'under-1h',
     modes: ['solo', 'duo'],
+    budget: 'free',
   },
   {
     id: 'park-relay',
@@ -333,6 +371,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'under-1h',
     modes: ['group'],
+    budget: 'free',
   },
 
   // High energy, 1 to 3 hours
@@ -344,6 +383,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: '1-3h',
     modes: ['solo', 'duo'],
+    budget: 'treat',
   },
   {
     id: 'dance-class',
@@ -353,6 +393,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: '1-3h',
     modes: ['solo', 'duo', 'group'],
+    budget: 'cheap',
   },
   {
     id: 'trampoline-park',
@@ -362,6 +403,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: '1-3h',
     modes: ['duo', 'group'],
+    budget: 'treat',
   },
   {
     id: 'pool-session',
@@ -371,6 +413,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: '1-3h',
     modes: ['solo', 'duo'],
+    budget: 'cheap',
   },
   {
     id: 'laser-tag',
@@ -380,6 +423,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: '1-3h',
     modes: ['group'],
+    budget: 'treat',
   },
 
   // High energy, half a day or more
@@ -391,6 +435,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
   {
     id: 'kayak-trip',
@@ -400,6 +445,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'half-day-plus',
     modes: ['duo', 'group'],
+    budget: 'treat',
   },
   {
     id: 'long-bike-ride',
@@ -409,6 +455,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'half-day-plus',
     modes: ['solo', 'duo'],
+    budget: 'cheap',
   },
   {
     id: 'amusement-park',
@@ -418,6 +465,7 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'half-day-plus',
     modes: ['duo', 'group'],
+    budget: 'treat',
   },
   {
     id: 'cross-city-trek',
@@ -427,5 +475,6 @@ export const ACTIVITIES: readonly Activity[] = [
     energy: 'high',
     time: 'half-day-plus',
     modes: ['solo', 'duo', 'group'],
+    budget: 'free',
   },
 ];

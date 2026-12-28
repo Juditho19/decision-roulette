@@ -31,7 +31,8 @@ const isFilters = (value: unknown): value is Filters =>
   isObject(value) &&
   isOneOf(value.energy, ['any', 'low', 'medium', 'high']) &&
   isOneOf(value.time, ['any', 'under-1h', '1-3h', 'half-day-plus']) &&
-  isOneOf(value.mode, ['any', 'solo', 'duo', 'group']);
+  isOneOf(value.mode, ['any', 'solo', 'duo', 'group']) &&
+  isOneOf(value.budget, ['any', 'free', 'cheap', 'treat']);
 
 const isRound = (value: unknown): value is Round => {
   if (!isObject(value) || !isFilters(value.filters)) return false;
